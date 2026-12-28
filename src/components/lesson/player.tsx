@@ -38,7 +38,7 @@ interface PlayerProps {
   itemIds: string[]
   tile: Tile
   exitHref: string
-  speak: (text: string) => boolean
+  speak: (text: string) => boolean | Promise<boolean>
   submit: (results: ItemResult[]) => Promise<SessionOutcome>
 }
 

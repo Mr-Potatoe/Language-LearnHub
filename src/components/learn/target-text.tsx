@@ -39,7 +39,7 @@ export function SpeakButton({
 }: {
   course: Course
   text: string
-  speak: (text: string) => boolean
+  speak: (text: string) => boolean | Promise<boolean>
   size?: 'icon' | 'lg'
   className?: string
   children?: React.ReactNode
@@ -51,12 +51,14 @@ export function SpeakButton({
       className={className}
       aria-label={children ? undefined : 'Listen'}
       onClick={() => {
-        if (!speak(text)) {
-          toast(`This device has no ${course.name} voice`, {
-            id: 'no-voice',
-            description: `Add ${course.name} speech in your device’s language settings, then reload the page.`,
-          })
-        }
+        void Promise.resolve(speak(text)).then((played) => {
+          if (!played) {
+            toast('Could not play that sound', {
+              id: 'no-voice',
+              description: 'Check your connection and try again.',
+            })
+          }
+        })
       }}
     >
       <Volume2 className="size-5" />

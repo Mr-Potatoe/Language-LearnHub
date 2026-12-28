@@ -34,7 +34,7 @@ const Waiting = (props: { error?: Error | null; retry?: () => void }) => (
 interface ReadyProps {
   course: Course
   canListen: boolean
-  speak: (text: string) => boolean
+  speak: (text: string) => boolean | Promise<boolean>
 }
 
 /** Mounted once everything is loaded, so the random steps are chosen exactly once. */

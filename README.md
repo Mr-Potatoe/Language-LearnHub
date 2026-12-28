@@ -43,7 +43,7 @@ Lesson and item ids are saved with users' progress, so do not rename them after 
 
 ## Listening and Audio
 
-Speech uses the voices installed on the learner's device. If there is no voice for the language, listening questions are left out and the rest of the lesson works as normal. On Windows, add text-to-speech for the language you are learning in the language and speech settings, then restart the browser.
+If the device has a voice for the language, the app uses it. Otherwise the speaker asks the server, which reads the text with a neural voice, so listening works even when the computer only has English voices. The server needs to reach the speech service; if that fails, the speaker says so and the rest of the lesson still works.
 
 ---
 
@@ -190,7 +190,7 @@ When deploying to platforms like Vercel, Railway, or AWS:
 │   │   │   ├── lesson/[id]/      # Lesson player
 │   │   │   ├── practice/session/ # Practice player
 │   │   │   └── welcome/          # First-time setup
-│   │   └── api/                  # JSON routes
+│   │   └── api/                  # JSON routes, plus speech audio
 │   ├── content/                  # Courses, one folder per language
 │   ├── components/               # brand, landing, learn, lesson, ui
 │   ├── hooks/                    # Learner, course and speech hooks
@@ -199,6 +199,7 @@ When deploying to platforms like Vercel, Railway, or AWS:
 │       ├── auth.ts               # Passwords and sessions
 │       ├── learning.ts           # Saves and reads progress
 │       ├── progress.ts           # XP, streak, review and unlock rules
-│       └── exercises.ts          # Turns course items into exercises
+│       ├── exercises.ts          # Turns course items into exercises
+│       └── tts.ts                # Neural speech when the device has no voice
 └── .env.example
 ```

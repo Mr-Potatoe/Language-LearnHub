@@ -18,7 +18,7 @@ export interface Answer {
 export interface StepProps<T extends Step['type']> {
   step: Extract<Step, { type: T }>
   course: Course
-  speak: (text: string) => boolean
+  speak: (text: string) => boolean | Promise<boolean>
   /** True once the step is answered and feedback is showing. */
   locked: boolean
   onAnswer: (answer: Answer) => void
@@ -74,7 +74,15 @@ const displaySize = (text: string) =>
 
 /* ---------- Meet a new item ---------- */
 
-export function ItemCard({ item, course, speak }: { item: Item; course: Course; speak: (text: string) => boolean }) {
+export function ItemCard({
+  item,
+  course,
+  speak,
+}: {
+  item: Item
+  course: Course
+  speak: (text: string) => boolean | Promise<boolean>
+}) {
   return (
     <div className="overflow-hidden rounded-3xl border bg-card">
       <div className="grid min-h-44 place-items-center bg-tile px-5 py-8 text-center text-tile-ink">
