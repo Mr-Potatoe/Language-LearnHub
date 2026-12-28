@@ -30,7 +30,6 @@ export function TargetText({
 }
 
 export function SpeakButton({
-  course,
   text,
   speak,
   size = 'icon',
