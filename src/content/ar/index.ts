@@ -1,3 +1,4 @@
+import { byId, toItems, toNumerals, withPrefix } from '../helpers'
 import type { Course, Item } from '../types'
 
 /* ---------- Letters ---------- */
@@ -86,37 +87,14 @@ const marks: Item[] = [
   mark('long-u', 'بُو', 'long u', 'bū', 'Ḍamma followed by wāw: say “boo”.'),
 ]
 
-const numerals: Item[] = (
-  [
-    ['٠', 'zero', 'ṣifr'],
-    ['١', 'one', 'wāḥid'],
-    ['٢', 'two', 'ithnān'],
-    ['٣', 'three', 'thalātha'],
-    ['٤', 'four', 'arbaʿa'],
-    ['٥', 'five', 'khamsa'],
-    ['٦', 'six', 'sitta'],
-    ['٧', 'seven', 'sabʿa'],
-    ['٨', 'eight', 'thamāniya'],
-    ['٩', 'nine', 'tisʿa'],
-  ] as const
-).map(([target, gloss, translit], n) => ({
-  id: `numeral-${n}`,
-  kind: 'character',
-  set: 'numerals',
-  target,
-  gloss,
-  translit,
-  note: 'Numbers are read left to right, even inside Arabic text.',
-  // Zero is a single dot, too small to trace.
-  traceable: n !== 0,
-}))
+const numerals = toNumerals(
+  '٠١٢٣٤٥٦٧٨٩',
+  ['ṣifr', 'wāḥid', 'ithnān', 'thalātha', 'arbaʿa', 'khamsa', 'sitta', 'sabʿa', 'thamāniya', 'tisʿa'],
+  'Numbers are read left to right, even inside Arabic text.',
+  false
+)
 
 /* ---------- Words and phrases ---------- */
-
-type Entry = [id: string, target: string, translit: string, gloss: string, note?: string]
-
-const toItems = (kind: 'word' | 'phrase', set: string, entries: Entry[]): Item[] =>
-  entries.map(([id, target, translit, gloss, note]) => ({ id, kind, set, target, translit, gloss, note }))
 
 const words: Item[] = [
   ...toItems('word', 'courtesy', [
@@ -223,9 +201,8 @@ const phrases: Item[] = [
   ]),
 ]
 
-const allItems = [...letters, ...marks, ...numerals, ...words, ...phrases]
-const letterIds = (...ids: string[]) => ids.map((id) => `letter-${id}`)
-const markIds = (...ids: string[]) => ids.map((id) => `mark-${id}`)
+const letterIds = withPrefix('letter')
+const markIds = withPrefix('mark')
 
 const arabic: Course = {
   code: 'ar',
@@ -235,7 +212,7 @@ const arabic: Course = {
   speechLocale: 'ar-SA',
   // Short vowels, tanwīn, shadda, sukūn, dagger alif and tatweel.
   plain: (text) => text.replace(/[\u064B-\u0652\u0670\u0640]/g, ''),
-  items: Object.fromEntries(allItems.map((item) => [item.id, item])),
+  items: byId([...letters, ...marks, ...numerals, ...words, ...phrases]),
   scriptGuide: {
     navLabel: 'Alphabet',
     title: 'The Arabic alphabet',

@@ -160,10 +160,28 @@
   .font-target {
     font-family: var(--font-readex), sans-serif;
   }
-  .font-target:lang(ar),
-  .font-target:lang(ur) {
+  .font-target:lang(ar) {
     font-family: var(--font-naskh), serif;
     line-height: 1.7;
+  }
+  /* Nastaliq slopes downwards, so words need far more height.
+     --tw-leading makes Tailwind's text-* sizes keep the line height too. */
+  .font-target:lang(ur) {
+    --tw-leading: 2.6;
+    font-family: var(--font-nastaliq), var(--font-naskh), serif;
+    line-height: 2.6;
+  }
+  /* Single letters are shorter and hang low on the line, so lift them to look centred. */
+  .font-target[data-letter]:lang(ur) {
+    --tw-leading: 1.8;
+    position: relative;
+    top: -0.3em;
+    line-height: 1.8;
+  }
+  .font-target:lang(hi) {
+    --tw-leading: 1.4;
+    font-family: var(--font-devanagari), sans-serif;
+    line-height: 1.4;
   }
 
   /* A glazed lower edge that flattens when pressed. */

@@ -1,6 +1,6 @@
 # Language LearnHub
 
-An interactive language learning app. It teaches Arabic today and is built so other languages can be added as content, without changing the interface.
+An interactive language learning app. It teaches Arabic, Urdu and Hindi today and is built so other languages can be added as content, without changing the interface.
 
 **Stack:** Next.js 15 (App Router), TanStack Query v5, raw `mysql2/promise`, Tailwind CSS v4, shadcn/Radix and MUI.
 
@@ -32,7 +32,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Add a Language
 
-1. Create `src/content/<code>/index.ts` that exports a `Course`. Use `src/content/ar/index.ts` as the example and `src/content/types.ts` for the fields.
+1. Create `src/content/<code>/index.ts` that exports a `Course`. Use `src/content/ar/index.ts` (right to left) or `src/content/hi/index.ts` (left to right) as the example, `src/content/types.ts` for the fields and `src/content/helpers.ts` for shortcuts.
 2. Add one line to `loaders` in `src/content/index.ts` (and an entry in `catalog` if the language is not listed yet).
 3. If the script needs its own font, add it in `src/app/layout.tsx` and a `.font-target:lang(<code>)` rule in `src/app/globals.css`.
 4. Run `npm run content:check`.
@@ -43,7 +43,7 @@ Lesson and item ids are saved with users' progress, so do not rename them after 
 
 ## Listening and Audio
 
-Speech uses the voices installed on the learner's device. If there is no voice for the language, listening questions are left out and the rest of the lesson works as normal. On Windows, add Arabic text-to-speech in the language and speech settings, then restart the browser.
+Speech uses the voices installed on the learner's device. If there is no voice for the language, listening questions are left out and the rest of the lesson works as normal. On Windows, add text-to-speech for the language you are learning in the language and speech settings, then restart the browser.
 
 ---
 

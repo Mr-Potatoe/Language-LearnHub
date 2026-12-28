@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Language LearnHub",
     short_name: "LearnHub",
-    description: "Learn Arabic in short interactive lessons.",
+    description: "Learn Arabic, Urdu and Hindi in short interactive lessons.",
     id: "/",
     start_url: "/learn",
     scope: "/",

@@ -17,7 +17,13 @@ export function TargetText({
   children: React.ReactNode
 }) {
   return (
-    <span lang={course.code} dir={course.dir} className={cn('font-target', className)}>
+    <span
+      lang={course.code}
+      dir={course.dir}
+      // Lets a script position single letters differently from words. Joined shapes add invisible joiners.
+      data-letter={typeof children === 'string' && children.replace(/\u200D/g, '').length <= 2 ? '' : undefined}
+      className={cn('font-target', className)}
+    >
       {children}
     </span>
   )

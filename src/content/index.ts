@@ -12,11 +12,11 @@ export interface CatalogEntry {
 /** Every language shown in the app. It becomes selectable once it has a loader below. */
 export const catalog: CatalogEntry[] = [
   { code: 'ar', name: 'Arabic', nativeName: 'العربية', dir: 'rtl' },
+  { code: 'ur', name: 'Urdu', nativeName: 'اردو', dir: 'rtl' },
+  { code: 'hi', name: 'Hindi', nativeName: 'हिन्दी', dir: 'ltr' },
   { code: 'es', name: 'Spanish', nativeName: 'Español', dir: 'ltr' },
   { code: 'fr', name: 'French', nativeName: 'Français', dir: 'ltr' },
   { code: 'tl', name: 'Tagalog', nativeName: 'Tagalog', dir: 'ltr' },
-  { code: 'ur', name: 'Urdu', nativeName: 'اردو', dir: 'rtl' },
-  { code: 'hi', name: 'Hindi', nativeName: 'हिन्दी', dir: 'ltr' },
   { code: 'ja', name: 'Japanese', nativeName: '日本語', dir: 'ltr' },
   { code: 'tr', name: 'Turkish', nativeName: 'Türkçe', dir: 'ltr' },
 ]
@@ -24,6 +24,8 @@ export const catalog: CatalogEntry[] = [
 /** Course packs load on demand, so adding languages does not slow down the others. */
 const loaders: Record<string, () => Promise<Course>> = {
   ar: () => import('./ar').then((m) => m.default),
+  ur: () => import('./ur').then((m) => m.default),
+  hi: () => import('./hi').then((m) => m.default),
 }
 
 export const availableLanguages = Object.keys(loaders)

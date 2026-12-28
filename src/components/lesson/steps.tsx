@@ -86,7 +86,7 @@ export function ItemCard({ item, course, speak }: { item: Item; course: Course; 
         <div className="flex items-center justify-between gap-4">
           <div>
             <p className="text-xl font-semibold">{item.gloss}</p>
-            {item.translit && <p className="text-muted-foreground">{item.translit}</p>}
+            {item.translit !== item.gloss && <p className="text-muted-foreground">{item.translit}</p>}
           </div>
           {!item.silent && <SpeakButton course={course} text={item.target} speak={speak} />}
         </div>
@@ -142,7 +142,7 @@ export function IntroStep({ step, course, speak, onSkip }: StepProps<'intro'>) {
 function choiceTitle({ prompt, item }: Extract<Step, { type: 'choice' }>, course: Course) {
   if (prompt === 'audio') return 'What do you hear?'
   if (prompt === 'gloss') return `Which one is “${item.gloss}”?`
-  if (item.set === 'letters') return 'Which letter is this?'
+  if (item.traceable && item.set !== 'numerals') return 'Which letter is this?'
   return item.kind === 'character' ? 'How do you read this?' : `What does this ${course.name} mean?`
 }
 
@@ -207,7 +207,9 @@ export function ChoiceStep({ step, course, speak, locked, onAnswer }: StepProps<
               {prompt === 'target' ? (
                 <>
                   <span className="font-semibold">{option.gloss}</span>
-                  {option.kind === 'character' && <span className="text-sm text-muted-foreground">{option.translit}</span>}
+                  {option.kind === 'character' && option.translit !== option.gloss && (
+                    <span className="text-sm text-muted-foreground">{option.translit}</span>
+                  )}
                 </>
               ) : (
                 <TargetText course={course} className={option.kind === 'character' ? 'text-5xl' : 'text-2xl sm:text-3xl'}>
@@ -337,7 +339,7 @@ export function TilesStep({ step, course, locked, onAnswer }: StepProps<'build' 
               type="button"
               disabled={locked}
               onClick={() => setPlaced(placed.filter((key) => key !== tile.key))}
-              className="glaze min-h-14 rounded-xl bg-tile px-4 text-tile-ink"
+              className="glaze min-h-14 rounded-xl bg-tile px-4 py-1 text-tile-ink"
             >
               <TargetText course={course} className="text-2xl">
                 {tile.text}
@@ -354,7 +356,7 @@ export function TilesStep({ step, course, locked, onAnswer }: StepProps<'build' 
             type="button"
             disabled={locked || placed.includes(tile.key)}
             onClick={() => setPlaced([...placed, tile.key])}
-            className="min-h-14 min-w-14 rounded-xl border-2 border-input bg-card px-4 transition-colors hover:bg-muted disabled:opacity-30"
+            className="min-h-14 min-w-14 rounded-xl border-2 border-input bg-card px-4 py-1 transition-colors hover:bg-muted disabled:opacity-30"
           >
             <TargetText course={course} className="text-2xl">
               {tile.text}

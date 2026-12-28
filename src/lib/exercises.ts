@@ -63,7 +63,7 @@ function choice(course: Course, item: Item, nearby: Item[], prompt: 'target' | '
   return { type: 'choice', id: `choice-${prompt}-${item.id}`, item, prompt, options: pickOptions(course, item, nearby) }
 }
 
-const words = (text: string) => text.replace(/[؟?¿!¡.,،]/g, '').split(/\s+/).filter(Boolean)
+const words = (text: string) => text.replace(/[؟?¿!¡.,،۔।]/g, '').split(/\s+/).filter(Boolean)
 
 function buildPhrase(course: Course, item: Item): Step | null {
   const answer = words(item.target)
@@ -80,13 +80,19 @@ function buildPhrase(course: Course, item: Item): Step | null {
   return { type: 'build', id: `build-${item.id}`, item, answer, tiles: toTiles([...answer, ...extras]) }
 }
 
+/** Splits a word into the units a reader sees, so Hindi vowel signs stay with their consonant. */
+function letters(course: Course, text: string): string[] {
+  const segmenter = new Intl.Segmenter(course.code, { granularity: 'grapheme' })
+  return Array.from(segmenter.segment(course.plain(text)), (s) => s.segment)
+}
+
 function spellWord(course: Course, item: Item): Step | null {
-  const answer = Array.from(course.plain(item.target))
+  const answer = letters(course, item.target)
   if (answer.length < 2 || answer.length > 8 || answer.includes(' ')) return null
   const alphabet = new Set(
     Object.values(course.items)
       .filter((i) => i.kind === 'word')
-      .flatMap((i) => Array.from(course.plain(i.target)))
+      .flatMap((i) => letters(course, i.target))
       .filter((c) => c !== ' ' && !answer.includes(c))
   )
   const extras = shuffle([...alphabet]).slice(0, 2)

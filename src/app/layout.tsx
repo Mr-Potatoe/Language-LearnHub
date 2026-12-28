@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Naskh_Arabic, Readex_Pro } from "next/font/google";
+import { Noto_Naskh_Arabic, Noto_Nastaliq_Urdu, Noto_Sans_Devanagari, Readex_Pro } from "next/font/google";
 import InitColorSchemeScript from "@mui/material/InitColorSchemeScript";
 import "./globals.css";
 import TanstackProvider from "../provider/tanstack-provider";
@@ -20,12 +20,25 @@ const naskh = Noto_Naskh_Arabic({
   subsets: ["arabic"],
 });
 
+// The sloping style Urdu is read in. Not preloaded, so only learners who see it download it.
+const nastaliq = Noto_Nastaliq_Urdu({
+  variable: "--font-nastaliq",
+  subsets: ["arabic"],
+  preload: false,
+});
+
+const devanagari = Noto_Sans_Devanagari({
+  variable: "--font-devanagari",
+  subsets: ["devanagari"],
+  preload: false,
+});
+
 const title = "LearnHub";
 const description =
-  "Learn to read, write and speak Arabic in short interactive lessons.";
+  "Learn to read, write and speak Arabic, Urdu and Hindi in short interactive lessons.";
 
 export const metadata: Metadata = {
-  title: { default: `${title}: learn Arabic from the first letter`, template: `%s | ${title}` },
+  title: { default: `${title}: learn Arabic, Urdu and Hindi`, template: `%s | ${title}` },
   description,
   applicationName: title,
   manifest: "/manifest.webmanifest",
@@ -47,7 +60,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${readex.variable} ${naskh.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${readex.variable} ${naskh.variable} ${nastaliq.variable} ${devanagari.variable}`}>
       <body className="antialiased">
         <InitColorSchemeScript attribute="data-mui-color-scheme" />
         <TanstackProvider>

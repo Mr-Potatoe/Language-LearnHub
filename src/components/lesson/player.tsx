@@ -74,7 +74,7 @@ function Feedback({ step, course, correct, onNext }: { step: Step; course: Cours
           <TargetText course={course} className="text-2xl">
             {item.target}
           </TargetText>
-          <span>{[item.translit, item.gloss].filter(Boolean).join(' · ')}</span>
+          <span>{[...new Set([item.translit, item.gloss])].filter(Boolean).join(' · ')}</span>
         </p>
       )}
       <TileButton size="lg" className={item ? 'w-full' : 'mt-4 w-full'} onClick={onNext}>
