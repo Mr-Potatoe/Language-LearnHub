@@ -36,7 +36,6 @@ export function SpeakButton({
   className,
   children,
 }: {
-  course: Course
   text: string
   speak: (text: string) => boolean | Promise<boolean>
   size?: 'icon' | 'lg'

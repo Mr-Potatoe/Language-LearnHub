@@ -96,7 +96,7 @@ export function ItemCard({
             <p className="text-xl font-semibold">{item.gloss}</p>
             {item.translit !== item.gloss && <p className="text-muted-foreground">{item.translit}</p>}
           </div>
-          {!item.silent && <SpeakButton course={course} text={item.target} speak={speak} />}
+          {!item.silent && <SpeakButton text={item.target} speak={speak} />}
         </div>
         {item.note && <p className="leading-relaxed">{item.note}</p>}
         {item.forms && (
@@ -184,11 +184,11 @@ export function ChoiceStep({ step, course, speak, locked, onAnswer }: StepProps<
           <TargetText course={course} className={displaySize(item.target)}>
             {item.target}
           </TargetText>
-          {!item.silent && item.kind !== 'character' && <SpeakButton course={course} text={item.target} speak={speak} />}
+          {!item.silent && item.kind !== 'character' && <SpeakButton text={item.target} speak={speak} />}
         </div>
       )}
       {prompt === 'audio' && (
-        <SpeakButton course={course} text={item.target} speak={speak} size="lg" className="mx-auto min-h-20 px-10">
+        <SpeakButton text={item.target} speak={speak} size="lg" className="mx-auto min-h-20 px-10">
           Play again
         </SpeakButton>
       )}
